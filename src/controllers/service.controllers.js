@@ -1,3 +1,4 @@
+import { Category } from "../models/category.models.js";
 import { Services } from "../models/services.models.js";
 import { ApiError } from "../utils/apiError.js";
 import { ApiResponse } from "../utils/apiResponse.js";
@@ -19,7 +20,8 @@ export const createServices = asyncHandler(async (req, res)=>{
         ]
         })
 
-        console.log("ye existService hai", existService)
+        // console.log("ye existService hai", existService)
+
 
         if(existService){
             throw new ApiError(409, "service is already exist")
@@ -33,12 +35,12 @@ export const createServices = asyncHandler(async (req, res)=>{
         categoryID
        })
        
-       console.log("ye service hai", service)
+      //  console.log("ye service hai", service)
 
       const createdService = await Services.findById(service._id)
 
 
-      console.log("ye createdService hai", createdService)
+      // console.log("ye createdService hai", createdService)
 
       if(!createdService){
         throw new ApiError(500, "something went wrong to creating service")
@@ -48,6 +50,24 @@ export const createServices = asyncHandler(async (req, res)=>{
 
 })
 
+
+export const updateServices = asyncHandler(async(req, res)=>{
+          const {serviceID} =  req.params
+          const {serviceName, price, duration, date} = req.body
+
+        if(!serviceID){
+          throw new ApiError(409, "serviceID is required")
+
+        }
+         const service = await Services.findByIdAndUpdate(serviceID, {serviceName, price, duration, date},
+            {new : true}
+          ).populate("category")
+         if(!service){
+          throw new ApiError(500, "service not found")
+         }
+         return res.status(200).json(new ApiResponse(201, "service updated successfully"))
+        
+})
 
 
 export const deleteService = asyncHandler(async (req, res) => {
@@ -68,8 +88,18 @@ export const deleteService = asyncHandler(async (req, res) => {
   );
 });
 
-
 export const getServicesCategory = asyncHandler(async (req, res) => {
-const services = await Services.find();
-res.status(200).json(new ApiResponse(200, services, "Services fetched"));
-});  
+  const { categoryID } = req.params;
+
+  if (!categoryID) {
+    throw new ApiError(400, "Category ID is required");
+  }
+
+  const services = await Services.find({
+    category: categoryID
+  }).populate("category", "categoryName");
+
+  return res.status(200).json(
+    new ApiResponse(200, services, "Services fetched by category")
+  );
+});

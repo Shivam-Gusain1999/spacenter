@@ -4,8 +4,8 @@
   "description": "ChatGPT-like application built with Express and MongoDB",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon -r dotenv/config src/index.js",
-    "build": "echo 'No build step required'",
+    "dev": "node init && nodemon -r dotenv/config src/index.js",
+    "build": "node init && echo 'No build step required'",
     "test": "echo 'Add tests here'"
   },
   "keywords": [

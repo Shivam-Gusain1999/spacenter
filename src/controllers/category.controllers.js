@@ -10,7 +10,7 @@ const {categoryName, description} = req.body
 if([categoryName, description].some(filled => filled?.trim() === "")){
     throw new ApiError(409, "all fields required")
 }
-const catAlreadyExist =await Category.findOne({
+const catAlreadyExist = await Category.findOne({
     $or :  [{categoryName},
         {description}
     ]
@@ -46,7 +46,8 @@ export const updateCategory = asyncHandler(async(req, res)=>{
     throw new ApiError(400, "category id is required")
    }
 
-    console.log(categoryName, categoryID, description)
+    // console.log(categoryName, categoryID, description)
+    
    const updateCategory =  await Category.findByIdAndUpdate(categoryID, {categoryName, description}, {new : true})
    if(!updateCategory){
     throw new ApiError(500, "no category is found")
@@ -62,7 +63,7 @@ res.status(200).json(new ApiResponse(200, categories, "Categories fetched")); //
 
 export const deleteCategory = asyncHandler(async (req, res) => {
   const { categoryID } = req.params
-
+  console.log(categoryID)
   if (!categoryID) {
     throw new ApiError(400, "Category id is required")
   }

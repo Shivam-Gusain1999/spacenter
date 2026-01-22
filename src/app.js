@@ -21,12 +21,14 @@ import authRoutes from "./routes/auth.routes.js"
 import categoryRoutes from "./routes/category.routes.js"
 import serviceRoutes from "./routes/service.routes.js"
 import bookingRoutes from "./routes/booking.routes.js"
+import employesRoutes from "./routes/employes.routes.js"
 
 
 app.use("/api/v1/auth", authRoutes)
 app.use("/api/v1/category", categoryRoutes)
 app.use("/api/v1/services", serviceRoutes)
 app.use("/api/v1/booking", bookingRoutes)
+app.use("/api/v1/employes", employesRoutes)
 
 
 

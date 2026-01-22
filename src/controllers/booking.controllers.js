@@ -13,7 +13,7 @@ if([name, email, phoneNumber].some(filled => filled?.trim() === "")){
     throw new ApiError(409, "all fields required")
 }
 const bookingAlreadyExist = await Booking.findOne({
-    $or :  [{name},
+    $or :  [
         {email},{phoneNumber}
     ]
 })

@@ -79,7 +79,7 @@ if(!user){
         throw new ApiError(404, "user is not exist")
 }
 
-console.log(email, name);
+// console.log(email, name);
 
   const checkPassword =  await user.isPasswordCorrect(password)
 
@@ -114,7 +114,7 @@ console.log(email, name);
 
 
 })  /// yhen tk shai chl raha hai /// 
-
+ 
 const logOutUser = asyncHandler((req, res)=>{
 
   console.log("kuch hora hai kya")
@@ -135,6 +135,7 @@ const logOutUser = asyncHandler((req, res)=>{
   .clearCookie("refreshToken", cookieOptions)
   .json(new ApiResponse(200, "user loggedOut successfully"))
 
+  // perfect working //
 
 })
 
@@ -185,8 +186,8 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
 })
 
 const updateCurrentUserPassword = asyncHandler(async (req, res)=>{
-   console.log("update controller hit hua")
-   console.log("body", req.body)
+  //  console.log("update controller hit hua")
+  //  console.log("body", req.body)
   
     const {oldpassword, newpassword} =  req.body;
    const user = await User.findById(req.user?._id);
@@ -204,6 +205,8 @@ const updateCurrentUserPassword = asyncHandler(async (req, res)=>{
 
   return res
   .status(200).json(new ApiResponse(200, {}, "password updated successfully"))
+ 
+// working perfectly //
 
 })
 
